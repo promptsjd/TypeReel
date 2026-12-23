@@ -1,0 +1,102 @@
+TypeReel v1.0.0   |   Windows x64
+
+GET STARTED
+Right-click the ZIP in File Explorer and choose Extract All. Open the extracted
+TypeReel folder. Double-click Start.cmd. Keep the console open while editing.
+If the browser does not open, copy the full address printed in the window into
+Chrome or Edge. Use a new launcher session for each project. Quit from the
+editor after saving. Opening a previous session's URL will not work.
+
+The first launch downloads about 440 MB to a private runtime folder next to
+Start.cmd. This includes Python 3.12.10 from python.org, PyPI packages listed
+in app/packages.json and a 358 MB speech model from Hugging Face. Downloads
+are checked against pinned SHA-256 digests. No pip, separate Python install,
+GPU driver or account is needed. The launcher checks the Microsoft Visual C++
+x64 libraries and prints Microsoft's installer URL if the runtime is missing.
+It runs a small model calculation locally before it opens the editor.
+The CPU model uses up to six threads. Allow at least 2 GB of free space plus
+room for temporary copies and exports. Later sessions can run offline.
+
+THE FIRST REAL TEST
+The opening animation is a silent typography sample. To test speech matching,
+click Choose video and select Test/mixed.mp4. Open Test/script.txt through
+Open .txt / .srt. Select 4 words, then Align script to speech. Play from the
+start. The recording alternates Urdu and English with changes of speaker,
+level and speed. It is a test sequence, not a continuous story. Your matches
+may vary slightly across processors. For your own video use the same steps.
+
+WORKFLOW
+1. Choose your finished video. H.264 MP4 with AAC audio is recommended.
+2. Paste or open the actual script in Roman Urdu and English. Use line breaks
+   for deliberate caption breaks. Include repeated and improvised words.
+3. Choose 1 to 8 words per caption. Click Align script to speech.
+4. The model scores sounds over time. A CTC forced alignment then locates your
+   letters in order and assigns each word a time. Captions use these times.
+   A gap between aligned words of about 0.29 s or more also breaks a caption.
+   Changing grouping or correcting text reuses the speech analysis while that
+   video stays loaded. If matching fails, the app does not switch to spacing
+   words by length or silence.
+5. Select a caption to see the model's original word times. Click a word to
+   give it large type. Check means the match is uncertain. The flag is a
+   heuristic and cannot catch every mistake. Scrub and use Start here or
+   End here for local fixes. These edits move the caption, not the model's
+   original word times. Re-aligning resets manual edits and emphasis.
+6. Save an SRT for editable text and caption times. Export MP4 to burn your
+   typography into the video. Save style retains your look in this app folder.
+   No caption text or timing is saved in that style file.
+7. Quit removes temporary copies. If you close the console forcibly you may
+   need to remove leftover TypeReel- folders from the Windows temp folder.
+
+WORD DISPLAY
+Under Typography, choose Full caption (the default) or Progressive reveal.
+You can switch either way after aligning. No new alignment is required.
+Progressive reveal starts with the first word at the caption start. Each
+following word appears at its aligned time and stays until the caption ends.
+The full layout is reserved from the start, including the emphasized word.
+The same setting applies to preview and Export MP4. Save style remembers it.
+One-word captions look the same in either mode. Try 4 words in the sample.
+
+Manual caption edits keep the inner word times. If an edit cuts off words,
+those words appear at the nearest boundary within the shortened caption.
+Export uses the existing 30 Hz caption track. Words within one frame may
+appear together. Progressive exports may take longer to render.
+SRT stores caption times only. Imported SRT cues display together until
+you align the script to speech. Re-aligning regenerates the cue boundaries.
+The silent demo uses illustrative word timings only.
+
+SPELLING
+Spell out what you said, especially counts and prices. You can keep the
+digits or special wording on screen with a spoken form in braces. Examples
+include 48{forty eight}, 48{artalees} and COD{see oh dee}. Choose the version
+that matches what you actually said. Use one display word per brace pair.
+The speech model uses Latin letters. Use Roman Urdu, not Urdu script.
+For a hard-to-match phrase, use the spelling closest to your pronunciation.
+
+LIMITS
+For Reels. Up to 10 minutes, 4 GB, 4096 pixels per side, 400 captions.
+Export fits within 1080 x 1920 or 1920 x 1080 without upscaling. H.264 and
+AAC output. First audio track only. HDR and variable frame rate clips may
+need conversion to SDR and a constant frame rate first. Preview may skip a
+caption while loading preview images. Export uses the stored times directly.
+For a strong music bed, time a dialogue-only cut, save SRT and load it with
+the identical final video. SRT does not include typography.
+The alignment model has no awareness of meaning. A missing line can force
+nearby words onto the wrong sounds. Accuracy on any one speaker is unproven.
+
+IF SETUP STOPS
+Use a short local folder with write access. Run Start.cmd again if a network
+download was interrupted. Start.cmd uses Windows curl.exe, tar.exe and
+PowerShell's Get-FileHash command. It does not change system PATH or policy.
+If a required library fails to load, see the Microsoft Visual C++ x64 runtime
+at https://aka.ms/vs/17/release/vc_redist.x64.exe
+This is a Windows build with a Linux-tested engine. The Windows launcher and
+browser UI have not been verified end to end on Windows.
+
+CREDITS
+Model and vocabulary from 13fragments/xls-r-300m-forced-aligner, Apache 2.0.
+https://huggingface.co/13fragments/xls-r-300m-forced-aligner
+The quantized model is from the author's demo, revision 03d22bfb7bc5d22697003c4320c7281b2cb045a0.
+https://huggingface.co/spaces/13fragments/xls-r-300m-forced-aligner-demo
+See app/Model-License.txt and app/Model-Notice.txt. Font licenses are in
+app/fonts. The renderer is independent of Subtle. Video encoding uses FFmpeg
+through imageio-ffmpeg, downloaded separately. See Test/Credits.txt for audio.

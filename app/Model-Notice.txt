@@ -1,0 +1,31 @@
+xls-r-300m-forced-aligner: forced-alignment model for ctc-forced-aligner
+
+The model files are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Base model
+
+- XLS-R 300M (facebook/wav2vec2-xls-r-300m), Meta. Apache 2.0.
+  A. Babu et al., "XLS-R: Self-supervised cross-lingual speech representation
+  learning at scale", Interspeech 2022.
+  The base model, XLS-R 300M (Apache 2.0), was pretrained by Meta without
+  labels on about 436,000 hours of speech in 128 languages from VoxPopuli,
+  Multilingual LibriSpeech, Common Voice, VoxLingua107, and BABEL. The owners
+  of the VoxLingua107 videos keep their copyright. The BABEL terms restrict
+  commercial use by non-members of the Linguistic Data Consortium.
+
+Training data
+
+- Common Voice Scripted Speech 27.0, Mozilla Foundation, through the Mozilla
+  Data Collective. Licence: CC0 1.0. Locales: en, hu, tr, kab, sw, id, ta, vi, eu, mn.
+
+Software
+
+- ctc-forced-aligner (BSD-2-Clause), https://github.com/MahmoudAshraf97/ctc-forced-aligner
+- uroman 1.3.1.1 romanized the transcripts. https://github.com/isi-nlp/uroman
+- Hugging Face transformers (Apache 2.0) trained the model.
+- PyTorch exported the ONNX files; ONNX Runtime (MIT) quantized the int8 file.
+
+Evaluation data (not used for training)
+
+- DoReCo 2.0, Language Documentation Reference Corpus. Licence: CC BY 4.0.
+  https://doreco.huma-num.fr/

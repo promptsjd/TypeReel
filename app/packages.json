@@ -1,0 +1,37 @@
+[
+  {
+    "file": "flatbuffers-26.12.11-py3-none-any.whl",
+    "sha": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+    "url": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl"
+  },
+  {
+    "file": "imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl",
+    "sha": "02fa47c83703c37df6bfe4896aab339013f62bf02c5ebf2dce6da56af04ffc0a",
+    "url": "https://files.pythonhosted.org/packages/2c/c6/fa760e12a2483469e2bf5058c5faff664acf66cadb4df2ad6205b016a73d/imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl"
+  },
+  {
+    "file": "numpy-2.3.5-cp312-cp312-win_amd64.whl",
+    "sha": "86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa",
+    "url": "https://files.pythonhosted.org/packages/2d/57/8aeaf160312f7f489dea47ab61e430b5cb051f59a98ae68b7133ce8fa06a/numpy-2.3.5-cp312-cp312-win_amd64.whl"
+  },
+  {
+    "file": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+    "sha": "efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40",
+    "url": "https://files.pythonhosted.org/packages/a9/3e/27039badc39a1b01628b6b40b1ff1bf4a886e6dfb2f311c483606b7c86f7/onnxruntime-1.32.0-cp312-cp312-win_amd64.whl"
+  },
+  {
+    "file": "packaging-26.4-py3-none-any.whl",
+    "sha": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"
+  },
+  {
+    "file": "pillow-12.2.0-cp312-cp312-win_amd64.whl",
+    "sha": "7f84204dee22a783350679a0333981df803dac21a0190d706a50475e361c93f5",
+    "url": "https://files.pythonhosted.org/packages/5d/7b/25a221d2c761c6a8ae21bfa3874988ff2583e19cf8a27bf2fee358df7942/pillow-12.2.0-cp312-cp312-win_amd64.whl"
+  },
+  {
+    "file": "protobuf-7.37.1-cp310-abi3-win_amd64.whl",
+    "sha": "95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8",
+    "url": "https://files.pythonhosted.org/packages/42/58/ad17a11e101083565f338e9d21aa31bff4a10a81cbfec25f3dc6153bee11/protobuf-7.37.1-cp310-abi3-win_amd64.whl"
+  }
+]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeReel</title>
+<link rel="stylesheet" href="./editor.css">
+<header><div class="row"><i class="logo">T</i><b class="brand">TypeReel</b></div>
+<div class="row"><button class="link" id="quit">Quit</button><button id="srt">Save SRT</button><button class="bright" id="export">Export MP4 &nbsp; ↓</button></div></header>
+<main>
+<section id="left">
+<div class="between"><h2>Your video</h2><button class="link" id="sample">Try demo</button></div>
+<p><button class="wide" id="pick">＋ &nbsp; Choose video</button></p>
+<input type="file" accept="video/*" hidden id="videoFile">
+<div class="between"><h2>Script</h2><button id="read" class="link">Open .txt / .srt</button></div>
+<input type="file" hidden id="textFile" accept=".txt,.srt">
+<textarea id="script" placeholder="Paste the words you spoke. Start a new line to force a caption break."></textarea>
+<div class="between"><strong style="font-size:12px">Words per caption</strong><select id="limit" aria-label="Maximum words per caption"><option value="1">1 word</option><option value="2">2 words</option><option value="3">3 words</option><option value="4">4 words</option><option value="5" selected>5 words</option><option value="6">6 words</option><option value="8">8 words</option></select></div>
+<p class="note" id="help">Use your exact spoken words in Roman Urdu or English. For numbers, write 48{forty eight} to show 48. A new line starts a new caption.</p>
+<button class="wide dark" id="sync">Align script to speech</button>
+<p id="msg" role="status"></p><a id="done" href="result.mp4" download hidden>Download MP4 again</a>
+<hr><div class="between"><h2>Captions</h2><small id="count"></small></div><div id="list"></div>
+</section>
+<section id="stage">
+<div class="between"><small id="filename">TypeReel Demo</small><small id="dim"></small></div>
+<div id="screen"><div id="box"><video playsinline preload="auto" id="film"></video><img id="layer" alt="" hidden></div></div>
+<div class="row" id="controls"><button id="play" aria-label="Play or pause">▶</button><time id="now">0:00</time><input id="seek" type="range" aria-label="Video position" step=".01" value="0"><time id="dur"></time><button id="restart" aria-label="Restart">↺</button></div>
+<small id="status">Local preview</small>
+</section>
+<section id="right">
+<div class="between"><h2>Typography</h2><button class="link" id="reset">Reset style</button></div>
+<div id="looks"><button data-style="Editorial"><span style="font:italic bold 26px Georgia">Story</span><small>Editorial</small></button><button data-style="Poster"><span style="font:28px Impact,Arial Narrow,sans-serif">STORY</span><small>Poster</small></button><button data-style="Ink"><span style="font:italic 25px Segoe Print,cursive">Story</span><small>Ink</small></button><button data-style="Modern"><span>Story</span><small>Modern</small></button></div>
+<label class="between" style="margin-bottom:14px"><small>Word display</small><select id="display"><option value="full">Full caption</option><option value="progressive">Progressive reveal</option></select></label>
+<p id="displayNote" class="note" hidden>Imported SRT captions have no word timings. Choose Align script to speech to reveal individual words.</p>
+<div class="between"><small>Accent colour</small><div id="colors"><input type="color" aria-label="Custom accent" id="accent"></div></div>
+<label class="params">Size<input type="range" min="60" max="140" id="scale"><span id="sizeOut"></span></label>
+<label class="params">Height<input type="range" min="10" max="90" id="pos"><span id="posOut"></span></label>
+<hr>
+<div class="between"><h2>Emphasis</h2><small id="index"></small></div>
+<p class="note">Select a caption, then click the word to set in large type.</p>
+<div id="chips"></div><p class="note" id="wordTime"></p>
+<h3>Timing in seconds</h3>
+<div class="row" id="clock"><label>Start<input id="start" type="number" step=".01" min="0"></label><label>End<input id="end" type="number" step=".01" min="0"></label></div>
+<p class="row"><button class="wide" id="setIn">Start here</button><button class="wide" id="setOut">End here</button></p>
+<p class="note">Pause or scrub to a word and set its boundary. A neighbouring caption will shorten if needed.</p>
+<hr><div class="between"><small>Keep this look for next time</small><button id="save">Save style</button></div>
+</section></main>
+<dialog id="busy"><h2 id="task">Working…</h2><p><progress></progress></p><small>Keep the launcher open. Your footage stays on this PC.</small></dialog>
+<script type="module" src="./main.mjs"></script></html>

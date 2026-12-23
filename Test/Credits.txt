@@ -1,0 +1,10 @@
+Test recording and Roman Urdu script
+
+Urdu excerpts from Google FLEURS, by Conneau et al., 2022.
+https://huggingface.co/datasets/google/fleurs
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+Urdu (Pakistan), test split, IDs 1750, 1941, 1676 and 1672. Audio trimmed,
+combined with synthetic English phrases and pauses, re-encoded as AAC,
+and paired with an informal Roman Urdu spelling for testing. No endorsement
+is implied. The English segments were synthesized using FFmpeg's Flite filter.
+The exported test adds TypeReel captions and re-encodes the audio and video.
