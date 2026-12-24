@@ -117,8 +117,8 @@ export function createPreview(state, meta, onVisible) {
   document.onkeydown = (e) => {
     if (
       e.code === 'Space' &&
-      !['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName) &&
-      !$('busy').open
+      !['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'SUMMARY'].includes(e.target.tagName) &&
+      !document.querySelector('dialog[open]')
     ) {
       e.preventDefault();
       $('play').click();

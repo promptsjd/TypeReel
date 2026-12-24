@@ -1,6 +1,7 @@
 """Local HTTP transport for the editor."""
 
 import json
+import re
 import secrets
 import shutil
 import threading
@@ -9,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .paths import HOME, DEMO, WEB
 from .session import preview
+from .project_store import select_project, read_project, write_project
 from .typography import PRESETS
 
 
@@ -58,16 +60,59 @@ class Handler(BaseHTTPRequestHandler):
             and self.path.startswith(self.server.prefix)
         )
 
+    def send_video(self, path, mime):
+        if not path or not path.is_file():
+            return self.send_error(404)
+        size = path.stat().st_size
+        header = self.headers.get("Range")
+        start, end = 0, size - 1
+        if header:
+            match = re.fullmatch(r"bytes=(\d*)-(\d*)", header.strip())
+            if not match or (not match[1] and not match[2]):
+                return self.send_error(416)
+            if match[1]:
+                start = int(match[1])
+                if match[2]:
+                    end = min(end, int(match[2]))
+            else:
+                start = max(0, size - int(match[2]))
+            if start > end:
+                return self.send_error(416)
+        self.send_response(206 if header else 200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(end - start + 1))
+        if header:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with path.open("rb") as f:
+            f.seek(start)
+            left = end - start + 1
+            while left:
+                chunk = f.read(min(left, 1024 * 1024))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                left -= len(chunk)
+
     def do_GET(self):
         if not self.valid():
             return self.send_error(403)
-        route = self.path[len(self.server.prefix) :]
+        route = self.path[len(self.server.prefix) :].split("?", 1)[0]
         session = self.server.session
+        if route in ("candidate-video", "source-video"):
+            return self.send_video(
+                session.candidate if route == "candidate-video" else session.source,
+                session.candidate_mime if route == "candidate-video" else session.source_mime,
+            )
         if route in self.server.assets:
             path, mime = self.server.assets[route]
             return self.send(path.read_bytes(), mime)
         if route == "style":
             return self.send(session.read_style())
+        if route == "project-state":
+            return self.send(session.project_preferences())
         if route == "status":
             return self.send({"status": session.status})
         if route in ["result.mp4", "result.mov", "demo.mp4"]:
@@ -102,13 +147,19 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("Invalid cue")
                 return self.send(preview(json.loads(self.rfile.read(size))), "image/png")
             with self.server.lock:
-                if route == "video":
-                    return self.send(session.upload(self.rfile, size))
-                if not 0 < size < 1024**2:
+                limit = 8 * 1024**2 if route in ("project-state", "project-write") else 1024**2
+                if not 0 < size < limit:
                     raise ValueError("Invalid request.")
                 data = json.loads(self.rfile.read(size))
                 actions = {
                     "save": session.save_style,
+                    "project-state": session.save_project_preferences,
+                    "project-select": select_project,
+                    "project-read": read_project,
+                    "project-write": write_project,
+                    "select-video": session.select_video,
+                    "locate-video": session.locate_video,
+                    "commit-video": session.commit_video,
                     "sync": session.sync,
                     "export": session.export,
                 }

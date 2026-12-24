@@ -43,6 +43,12 @@ The opening demo is silent and uses illustrative timings. To hear the alignment 
 4. Press play. Under **Typography → Word display**, switch between **Full caption** and **Progressive reveal**. You can switch without aligning again.
 5. Review captions marked **Check**, then choose **Export** or **Save SRT**. Save your files before clicking **Quit**.
 
+## Save and reopen a project
+
+Saving a project is optional. Use **Project > Save project** to keep your script, captions, word timings, edits and style in a `.typereel` file. Use **Save project** again to update the same file, or **Save as** to create a separate copy. Use **Open project** to resume a saved file. Keep your original video: it is not embedded in the project file. TypeReel remembers its location and asks you to locate it if it is missing or does not match. After reconnecting a moved video, save the project to keep its new location. The project file contains the local video path.
+
+To offer your last saved or opened project at startup, select **Reopen last saved project at startup** in the **Project** menu. TypeReel reopens the saved project file and reconnects the video when available. If the project file is missing, TypeReel can recover the last locally stored copy; use Save as to save that copy. Projects restored from older versions may need to be opened from their project file once so TypeReel can remember where to save them. You can continue a quick task and export without saving a project.
+
 ## Export your captions
 
 Click **Export** and choose **Finished MP4** to save your video with styled captions and audio. To use the captions in another editor, choose **Transparent MOV**. This creates a transparent caption layer without the source video; select **Include source audio** if you also want the first audio track. Place the MOV at the start of the matching video in a compatible editor. Transparent MOV files can be large.

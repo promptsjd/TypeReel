@@ -89,3 +89,16 @@ button{font-size:12px}
 #alphaOptions[hidden]{display:none}
 .export-audio{display:flex;gap:8px;align-items:center;cursor:pointer}
 .export-actions{justify-content:flex-end;margin-top:24px}
+
+#unsavedDialog,#relinkDialog{border:0;border-radius:14px;padding:26px;width:min(480px,calc(100% - 32px));box-shadow:0 16px 50px #0003}
+.project-menu{position:relative}
+.project-menu summary{list-style:none;cursor:pointer;font-weight:600;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.project-menu summary::-webkit-details-marker{display:none}
+.project-menu summary:hover,.project-menu[open] summary{background:#edf1de}
+.project-menu-panel{position:absolute;top:calc(100% + 7px);right:0;z-index:10;width:260px;max-width:calc(100vw - 20px);padding:6px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0002}
+.project-menu-panel button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:9px 10px}
+.project-menu-panel button:hover{background:#edf1de}
+.project-preference{display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--line);margin:6px 0 0;padding:12px 10px 8px;font-size:12px;color:var(--muted);cursor:pointer}
+.project-preference input{margin:2px 0 0}
+.header-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:970px){header{height:auto;min-height:70px;padding:10px 2vw}}

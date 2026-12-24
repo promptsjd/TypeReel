@@ -3,15 +3,17 @@
 import io
 import json
 import shutil
+import secrets
 
 from . import model
 from .alignment import match
 from .captions import captions
 from .export import encode
 from .media import audio
-from .paths import DEMO, PRESET
+from .paths import DEMO, PRESET, HOME
 from .rendering import preview_sprite
 from .validation import check, validate
+from .video_files import choose_video, stage_video
 
 
 def preview(data):
@@ -29,9 +31,12 @@ class Session:
     def __init__(self, work, preset=PRESET):
         self.source = work / "source"
         self.render = work / "render"
+        self.work = work
+        self.candidate = None
         self.preset = preset
         self.status = "Ready"
         self.logits = None
+        self.candidate_mime = self.source_mime = "application/octet-stream"
 
     def report(self, message):
         self.status = message
@@ -48,18 +53,52 @@ class Session:
         self.preset.write_text(json.dumps(settings))
         return {}
 
-    def upload(self, stream, size):
-        if not 0 < size <= 4 * 1024**3:
-            raise ValueError("Choose a file below 4 GB.")
-        self.logits = None
+    def project_preferences(self):
+        try:
+            data = json.loads((HOME / "my-project-state.json").read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def save_project_preferences(self, data):
+        path = HOME / "my-project-state.json"
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        temp.replace(path)
+        return {}
+
+    def new_candidate(self):
+        if self.candidate:
+            try:
+                self.candidate.unlink(missing_ok=True)
+            except OSError:
+                pass
+        self.candidate = self.work / ("video-" + secrets.token_hex(12))
+
+    def select_video(self, data):
+        path = choose_video()
+        return {"path": path} if path else {"cancelled": True}
+
+    def locate_video(self, data):
         self.report("Opening the video on this computer...")
-        with self.source.open("wb") as target:
-            while size > 0:
-                chunk = stream.read(min(size, 1024**2))
-                if not chunk:
-                    raise ValueError("File transfer interrupted.")
-                target.write(chunk)
-                size -= len(chunk)
+        self.new_candidate()
+        result = stage_video(data["path"], self.candidate, data.get("expected"))
+        self.candidate_mime = result["mime"]
+        return result
+
+    def commit_video(self, data):
+        if not self.candidate or not self.candidate.is_file():
+            raise ValueError("Choose a video first.")
+        previous = self.source
+        self.source = self.candidate
+        self.candidate = None
+        try:
+            previous.unlink(missing_ok=True)
+        except OSError:
+            pass
+        self.source_mime = self.candidate_mime
+        self.logits = None
+        self.report("Ready")
         return {}
 
     def sync(self, data):

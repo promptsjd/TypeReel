@@ -1,6 +1,8 @@
 # Downloads, local presets and project outputs
 /runtime/
 /app/my-style.json
+/app/my-project-state.json
+/app/my-project-state.tmp
 /TypeReel.mp4
 /TypeReel.srt
 /TypeReel-*.zip
@@ -18,3 +20,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# User project files
+*.typereel

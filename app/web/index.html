@@ -4,12 +4,14 @@
 <title>TypeReel</title>
 <link rel="stylesheet" href="./editor.css">
 <header><div class="row"><i class="logo">T</i><b class="brand">TypeReel</b></div>
-<div class="row"><button id="srt">Save SRT</button><button class="bright" id="export">Export</button><button class="link" id="quit" title="Close TypeReel and remove temporary files">Quit</button></div></header>
+<div class="row header-actions"><details id="projectMenu" class="project-menu"><summary>Project</summary><div class="project-menu-panel">
+<button id="openProject" type="button">Open project</button><button id="saveProject" type="button">Save project</button><button id="saveProjectAs" type="button">Save project as...</button>
+<label class="project-preference"><input type="checkbox" id="reopenProject"> <span>Reopen last saved project at startup</span></label>
+</div></details><button id="srt">Save SRT</button><button class="bright" id="export">Export</button><button class="link" id="quit" title="Close TypeReel and remove temporary files">Quit</button></div></header>
 <main>
 <section id="left">
 <div class="between"><h2>Your video</h2><button class="link" id="sample">Try demo</button></div>
 <p><button class="wide" id="pick">＋ &nbsp; Choose video</button></p>
-<input type="file" accept="video/*" hidden id="videoFile">
 <div class="between"><h2>Script</h2><button id="read" class="link">Open .txt / .srt</button></div>
 <input type="file" hidden id="textFile" accept=".txt,.srt">
 <textarea id="script" placeholder="Paste the words you spoke. Start a new line to force a caption break."></textarea>
@@ -43,6 +45,16 @@
 <p class="note">Pause or scrub to a word and set its boundary. A neighbouring caption will shorten if needed.</p>
 <hr><div class="between"><small>Keep this look for next time</small><button id="save">Save style</button></div>
 </section></main>
+<dialog id="unsavedDialog" aria-labelledby="unsavedTitle">
+<h2 id="unsavedTitle">Save your changes?</h2>
+<p>Your current project has unsaved changes.</p>
+<div class="row export-actions"><button id="unsavedCancel">Cancel</button><button id="unsavedDiscard">Discard</button><button class="bright" id="unsavedSave">Save project</button></div>
+</dialog>
+<dialog id="relinkDialog" aria-labelledby="relinkTitle">
+<h2 id="relinkTitle">Choose the original video</h2>
+<p id="relinkMessage"></p>
+<div class="row export-actions"><button id="relinkCancel">Cancel</button><button class="bright" id="relinkChoose">Choose video</button></div>
+</dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle">
 <form id="exportForm">
 <h2 id="exportTitle">Export video</h2>
