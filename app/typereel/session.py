@@ -101,6 +101,8 @@ class Session:
         validate(rows, settings, duration)
         shutil.rmtree(self.render, ignore_errors=True)
         self.render.mkdir(exist_ok=True)
-        encode(source, self.render, rows, duration, width, height, settings, self.report)
+        encode(source, self.render, rows, duration, width, height, settings, self.report,
+               alpha=data.get("format") in ("alpha", "alpha_audio"),
+               with_audio=data.get("format") == "alpha_audio")
         self.report("Ready")
         return {}

@@ -1,0 +1,20 @@
+# Downloads, local presets and project outputs
+/runtime/
+/app/my-style.json
+/TypeReel.mp4
+/TypeReel.srt
+/TypeReel-*.zip
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

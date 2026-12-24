@@ -1,6 +1,7 @@
 import { $, v, script, msg, work } from './ui.mjs';
 import { request } from './api.mjs';
 import { parseSrt, formatSrt } from './srt.mjs';
+import { bindExport } from './export.mjs';
 export function bindProject(state, meta, apply) {
   const config = () => ({ ...meta(), settings: state.settings, rows: state.rows });
   script.oninput = () => {
@@ -52,15 +53,7 @@ export function bindProject(state, meta, apply) {
     }
     return true;
   }
-  $('export').onclick = () => {
-    if (ready())
-      work('Preparing MP4', async () => {
-        await request('export', config());
-        $('done').hidden = false;
-        $('done').click();
-        msg('MP4 ready. Save it before quitting.');
-      });
-  };
+  bindExport(config, ready);
   $('srt').onclick = () => {
     if (!ready()) return;
     const txt = formatSrt(state.rows);

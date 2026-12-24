@@ -70,15 +70,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(session.read_style())
         if route == "status":
             return self.send({"status": session.status})
-        if route in ["result.mp4", "demo.mp4"]:
-            path = session.render / route if route == "result.mp4" else DEMO
+        if route in ["result.mp4", "result.mov", "demo.mp4"]:
+            path = session.render / route if route.startswith("result.") else DEMO
             if not path.exists():
                 return self.send_error(404)
             with path.open("rb") as f:
                 self.send_response(200)
-                self.send_header("Content-Type", "video/mp4")
-                if route == "result.mp4":
-                    self.send_header("Content-Disposition", 'attachment; filename="TypeReel.mp4"')
+                self.send_header("Content-Type", "video/quicktime" if route.endswith(".mov") else "video/mp4")
+                if route.startswith("result."):
+                    self.send_header("Content-Disposition", f'attachment; filename="TypeReel.{route.rsplit(".", 1)[1]}"')
                 self.send_header("Content-Length", str(path.stat().st_size))
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()

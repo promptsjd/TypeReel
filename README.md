@@ -19,7 +19,7 @@
 - **Keep your own wording.** Paste a script or open a text file. TypeReel uses forced alignment to find when each word was spoken.
 - **Choose how words appear.** Show the whole caption at once or reveal each word as you say it. Earlier words stay in place until the next caption.
 - **Choose what stands out.** Pick Editorial, Poster, Ink, or Modern. Click a word to emphasize it, then adjust the accent color, size, and height.
-- **Export a finished video or editable subtitles.** MP4 includes the styling and word reveals. SRT keeps the text and caption times.
+- **Export your captions.** MP4 includes your video and styled captions. Transparent MOV contains captions for use over your video in a compatible editor, with a choice of including the source audio or leaving it silent. SRT keeps the text and caption times. Transparent MOV files can be large.
 
 ## Get started on Windows
 
@@ -41,7 +41,13 @@ The opening demo is silent and uses illustrative timings. To hear the alignment 
 2. Click **Open .txt / .srt** and select [Test/script.txt](Test/script.txt).
 3. Set **Words per caption** to **4 words**, then click **Align script to speech**.
 4. Press play. Under **Typography → Word display**, switch between **Full caption** and **Progressive reveal**. You can switch without aligning again.
-5. Review captions marked **Check**, then choose **Export MP4** or **Save SRT**. Save your files before clicking **Quit**.
+5. Review captions marked **Check**, then choose **Export** or **Save SRT**. Save your files before clicking **Quit**.
+
+## Export your captions
+
+Click **Export** and choose **Finished MP4** to save your video with styled captions and audio. To use the captions in another editor, choose **Transparent MOV**. This creates a transparent caption layer without the source video; select **Include source audio** if you also want the first audio track. Place the MOV at the start of the matching video in a compatible editor. Transparent MOV files can be large.
+
+Choose **Save SRT** for editable caption text and cue times. SRT does not retain styling or individual word timings.
 
 ## Write a script that matches your voice
 

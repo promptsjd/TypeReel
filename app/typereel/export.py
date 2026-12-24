@@ -79,9 +79,20 @@ def _command(source, w, h, duration):
     ]
 
 
-def encode(source, folder, rows, duration, w, h, settings, report):
+def _alpha_command(source, duration, with_audio=False):
+    cmd = [FF, "-nostdin", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
+           "-i", "list.txt"]
+    if with_audio:
+        cmd += ["-i", str(source), "-map", "0:v:0", "-map", "1:a:0?", "-c:a", "aac", "-b:a", "192k"]
+    else:
+        cmd += ["-an"]
+    return cmd + ["-vf", "format=argb,fps=30", "-c:v", "qtrle", "-t", str(duration),
+                  "-progress", "pipe:1", "result.mov"]
+
+
+def encode(source, folder, rows, duration, w, h, settings, report, alpha=False, with_audio=False):
     _write_timeline(folder, rows, duration, w, h, settings, report)
-    cmd = _command(source, w, h, duration)
+    cmd = _alpha_command(source, duration, with_audio) if alpha else _command(source, w, h, duration)
     with (folder / "error.log").open("wb") as err:
         p = subprocess.Popen(
             cmd, cwd=folder, stdout=subprocess.PIPE, stderr=err, creationflags=FLAGS
@@ -91,9 +102,10 @@ def encode(source, folder, rows, duration, w, h, settings, report):
                 report(
                     "Encoding MP4   " + str(min(99, int(float(line[12:]) / duration / 1e4))) + "%"
                 )
+        p.stdout.close()
         if p.wait():
             raise ValueError(
                 (folder / "error.log").read_text(errors="replace")[-400:]
                 or "Encoding failed. Check free disk space."
             )
-    return folder / "result.mp4"
+    return folder / ("result.mov" if alpha else "result.mp4")

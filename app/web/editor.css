@@ -76,3 +76,16 @@ header{height:auto;padding:10px;flex-wrap:wrap}
 button{font-size:12px}
 }
 
+
+#exportDialog{border:0;border-radius:14px;padding:26px;width:min(480px,calc(100% - 32px));box-shadow:0 16px 50px #0003}
+.export-options{border:0;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.export-options legend{font-size:12px;font-weight:650;margin-bottom:8px}
+.export-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.export-option:has(input:checked){border-color:#606947;background:#eaf1d8}
+.export-option input{margin:4px 0 0}
+.export-option span,.export-option small{display:block}
+.export-option small{margin-top:3px;line-height:1.45}
+#alphaOptions{padding:12px 12px 0 37px}
+#alphaOptions[hidden]{display:none}
+.export-audio{display:flex;gap:8px;align-items:center;cursor:pointer}
+.export-actions{justify-content:flex-end;margin-top:24px}

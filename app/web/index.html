@@ -4,7 +4,7 @@
 <title>TypeReel</title>
 <link rel="stylesheet" href="./editor.css">
 <header><div class="row"><i class="logo">T</i><b class="brand">TypeReel</b></div>
-<div class="row"><button class="link" id="quit">Quit</button><button id="srt">Save SRT</button><button class="bright" id="export">Export MP4 &nbsp; ↓</button></div></header>
+<div class="row"><button id="srt">Save SRT</button><button class="bright" id="export">Export</button><button class="link" id="quit" title="Close TypeReel and remove temporary files">Quit</button></div></header>
 <main>
 <section id="left">
 <div class="between"><h2>Your video</h2><button class="link" id="sample">Try demo</button></div>
@@ -43,5 +43,16 @@
 <p class="note">Pause or scrub to a word and set its boundary. A neighbouring caption will shorten if needed.</p>
 <hr><div class="between"><small>Keep this look for next time</small><button id="save">Save style</button></div>
 </section></main>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+<form id="exportForm">
+<h2 id="exportTitle">Export video</h2>
+<p class="note">Choose how you want to use your captions.</p>
+<fieldset class="export-options"><legend>Export format</legend>
+<label class="export-option"><input type="radio" name="exportFormat" value="mp4" checked><span><strong>Finished MP4</strong><small>Your video with styled captions and audio.</small></span></label>
+<label class="export-option"><input type="radio" name="exportFormat" value="alpha"><span><strong>Transparent MOV</strong><small>Captions on a transparent background for use in a compatible editor. Files may be large.</small></span></label>
+</fieldset>
+<div id="alphaOptions" hidden><label class="export-audio"><input type="checkbox" id="exportAudio"> Include source audio</label></div>
+<div class="row export-actions"><button type="button" id="cancelExport">Cancel</button><button class="bright" type="submit">Export</button></div>
+</form></dialog>
 <dialog id="busy"><h2 id="task">Working…</h2><p><progress></progress></p><small>Keep the launcher open. Your footage stays on this PC.</small></dialog>
 <script type="module" src="./main.mjs"></script></html>

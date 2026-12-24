@@ -42,7 +42,11 @@ WORKFLOW
    End here for local fixes. These edits move the caption, not the model's
    original word times. Re-aligning resets manual edits and emphasis.
 6. Save an SRT for editable text and caption times. Export MP4 to burn your
-   typography into the video. Save style retains your look in this app folder.
+   typography into the video. Export transparent MOV saves captions only,
+   with transparency, for placing over the matching video in a compatible
+   editor. Choose the audio option to include the first audio track, or the
+   silent option for captions only. MOV files can be large. Save style retains
+   your look in this app folder.
    No caption text or timing is saved in that style file.
 7. Quit removes temporary copies. If you close the console forcibly you may
    need to remove leftover TypeReel- folders from the Windows temp folder.
